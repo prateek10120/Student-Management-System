@@ -6,6 +6,8 @@ const courseFilter = document.querySelector("#course-filter");
 const sortOrder = document.querySelector("#sort-order");
 const message = document.querySelector("#form-message");
 let students = loadStudents();
+let currentPage = 1;
+let pageSize = 10;
 
 function loadStudents() {
   try {
@@ -67,7 +69,17 @@ function renderStudents() {
     return sortDirection === "desc" ? -comparison : comparison;
   });
 
-  list.innerHTML = visible.length ? visible.map(student => `
+  const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+  currentPage = Math.min(currentPage, totalPages);
+  const pageStart = (currentPage - 1) * pageSize;
+  const pageStudents = visible.slice(pageStart, pageStart + pageSize);
+  document.querySelector("#page-summary").textContent = visible.length
+    ? `Showing ${pageStart + 1}–${Math.min(pageStart + pageSize, visible.length)} of ${visible.length}`
+    : "Showing 0–0 of 0";
+  document.querySelector("#previous-page").disabled = currentPage <= 1;
+  document.querySelector("#next-page").disabled = currentPage >= totalPages;
+
+  list.innerHTML = pageStudents.length ? pageStudents.map(student => `
     <tr>
       <td><span class="student-name">${safe(student.name)}</span><br><span class="muted">ID: ${safe(student.id.slice(0, 8))}</span></td>
       <td>${safe(student.email)}</td><td>${safe(student.course)}</td><td>${safe(student.year)}</td>
@@ -149,9 +161,22 @@ list.addEventListener("click", event => {
 });
 
 document.querySelector("#cancel-button").addEventListener("click", resetForm);
-searchInput.addEventListener("input", renderStudents);
-courseFilter.addEventListener("change", renderStudents);
-sortOrder.addEventListener("change", renderStudents);
+searchInput.addEventListener("input", () => { currentPage = 1; renderStudents(); });
+courseFilter.addEventListener("change", () => { currentPage = 1; renderStudents(); });
+sortOrder.addEventListener("change", () => { currentPage = 1; renderStudents(); });
+document.querySelector("#page-size").addEventListener("change", event => {
+  pageSize = Number(event.target.value);
+  currentPage = 1;
+  renderStudents();
+});
+document.querySelector("#previous-page").addEventListener("click", () => {
+  currentPage = Math.max(1, currentPage - 1);
+  renderStudents();
+});
+document.querySelector("#next-page").addEventListener("click", () => {
+  currentPage += 1;
+  renderStudents();
+});
 renderStudents();
 
 // Export the complete directory as a spreadsheet-friendly CSV file.
