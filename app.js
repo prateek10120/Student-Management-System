@@ -23,7 +23,13 @@ function loadStudents() {
 }
 
 function saveStudents() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(students));
+    return true;
+  } catch {
+    message.textContent = "Unable to save changes. Check browser storage availability and space.";
+    return false;
+  }
 }
 
 function safe(value) {
@@ -105,7 +111,7 @@ form.addEventListener("submit", event => {
     students.push(record);
     message.textContent = "Student added successfully.";
   }
-  saveStudents();
+  if (!saveStudents()) return;
   resetForm();
   renderStudents();
 });
@@ -130,7 +136,7 @@ list.addEventListener("click", event => {
   } else if (button.dataset.action === "delete") {
     if (!window.confirm(`Delete the record for ${student.name}?`)) return;
     students = students.filter(s => s.id !== student.id);
-    saveStudents();
+    if (!saveStudents()) return;
     message.textContent = "Student record deleted.";
     renderStudents();
   }
