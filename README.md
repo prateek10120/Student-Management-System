@@ -10,11 +10,21 @@ A responsive student-record management application built with HTML, CSS and vani
 - Search by name, email, course or year
 - Filter the directory by course
 - Dashboard statistics for total students, courses and academic years
-- Browser-based persistence using localStorage\n- Export the directory to CSV and import compatible CSV files\n- CSV import validates required columns, email format and duplicate addresses
+- Browser-based persistence using localStorage
+- Export the directory to CSV and import compatible CSV files
+- CSV import validates required columns, email format and duplicate addresses
 - Duplicate email validation
 - Responsive layout for mobile and desktop screens
 
-## Run locally\n\nOpen `index.html` in a modern browser. Records are saved in that browser's localStorage.\n\n## Code checks\n\nInstall Node.js 20 or later and run `npm run check` to verify JavaScript syntax. GitHub Actions runs this check on pushes and pull requests.\n\n
+## Run locally
+
+Open `index.html` in a modern browser. Records are saved in that browser's localStorage.
+
+## Code checks
+
+Install Node.js 20 or later and run `npm run check` to verify JavaScript syntax. GitHub Actions runs this check on pushes and pull requests.
+
+
 
 1. Clone or download this repository.
 2. Open `index.html` in a modern web browser.
@@ -41,6 +51,14 @@ Student-Management-System/
 ## Data and limitations
 
 This is a frontend educational demonstration. Records are stored only in the browser's localStorage. There is no backend database, authentication, backup or multi-user access. Do not enter real or sensitive student information.
+
+## Manual verification checklist
+- [ ] Add a student and confirm the dashboard counts update
+- [ ] Edit a record and verify the updated values persist after refresh
+- [ ] Reject a duplicate email address
+- [ ] Search by name and filter by course
+- [ ] Export CSV and re-import it without creating duplicates
+- [ ] Try a CSV with quoted commas and Windows-style line endings
 
 ## Future improvements
 
