@@ -130,6 +130,7 @@ form.addEventListener("submit", event => {
     message.textContent = "Student added successfully.";
   }
   if (!saveStudents()) return;
+  currentPage = 1;
   resetForm();
   renderStudents();
 });
@@ -155,6 +156,7 @@ list.addEventListener("click", event => {
     if (!window.confirm(`Delete the record for ${student.name}?`)) return;
     students = students.filter(s => s.id !== student.id);
     if (!saveStudents()) return;
+    currentPage = 1;
     message.textContent = "Student record deleted.";
     renderStudents();
   }
@@ -281,6 +283,7 @@ importInput.addEventListener("change", async () => {
       students.splice(students.length - added, added);
       return;
     }
+    currentPage = 1;
     renderStudents();
     message.textContent = `Imported ${added} record(s); skipped ${skipped} invalid or duplicate row(s).`;
   } catch (error) {
