@@ -177,8 +177,8 @@ function parseCsv(text) {
       quoted = !quoted;
     } else if (char === "," && !quoted) {
       row.push(field); field = "";
-    } else if ((char === "\\n" || char === "\\r") && !quoted) {
-      if (char === "\\r" && text[i + 1] === "\\n") i += 1;
+    } else if ((char === "\n" || char === "\r") && !quoted) {
+      if (char === "\\r" && text[i + 1] === "\n") i += 1;
       row.push(field); field = "";
       if (row.some(value => value.trim())) rows.push(row);
       row = [];
@@ -199,7 +199,7 @@ importInput.addEventListener("change", async () => {
   const file = importInput.files[0];
   if (!file) return;
   try {
-    const rows = parseCsv((await file.text()).replace(/^\\uFEFF/, ""));
+    const rows = parseCsv((await file.text()).replace(/^\uFEFF/, ""));
     if (rows.length < 2) throw new Error("The CSV has no student rows.");
     const headers = rows[0].map(value => value.trim().toLowerCase());
     const indexes = ["name", "email", "course", "academic year"].map(header => headers.indexOf(header));
@@ -211,7 +211,7 @@ importInput.addEventListener("change", async () => {
       const values = indexes.map(index => (row[index] || "").trim());
       if (values.some(value => !value)) { skipped += 1; return; }
       const [name, email, course, year] = values;
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
           students.some(student => student.email.toLowerCase() === email.toLowerCase())) {
         skipped += 1; return;
       }
