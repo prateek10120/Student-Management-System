@@ -9,6 +9,7 @@ A responsive student-record management application built with HTML, CSS and vani
 - Delete records after a confirmation prompt
 - Search by name, email, course or year
 - Filter the directory by course
+- Sort records by name, course or academic year
 - Dashboard statistics for total students, courses and academic years
 - Browser-based persistence using localStorage
 - Export the directory to CSV and import compatible CSV files
