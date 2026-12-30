@@ -16,6 +16,9 @@ A responsive student-record management application built with HTML, CSS and vani
 - CSV import validates required columns, email format and duplicate addresses
 - Duplicate email validation
 - Responsive layout for mobile and desktop screens
+- Pagination with adjustable page size
+- Clear-search and reset-filters actions
+- Print-friendly directory view
 
 ## Run locally
 
