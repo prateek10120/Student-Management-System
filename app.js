@@ -107,7 +107,7 @@ form.addEventListener("submit", event => {
   const record = {
     id: id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
     name: document.querySelector("#name").value.trim(),
-    email: document.querySelector("#email").value.trim(),
+    email: document.querySelector("#email").value.trim().toLowerCase(),
     course: document.querySelector("#course").value.trim(),
     year: document.querySelector("#year").value
   };
@@ -265,7 +265,8 @@ importInput.addEventListener("change", async () => {
     rows.slice(1).forEach(row => {
       const values = indexes.map(index => (row[index] || "").trim());
       if (values.some(value => !value)) { skipped += 1; return; }
-      const [name, email, course, year] = values;
+      const [name, rawEmail, course, year] = values;
+      const email = rawEmail.toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
           students.some(student => student.email.toLowerCase() === email.toLowerCase())) {
         skipped += 1; return;
