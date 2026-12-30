@@ -14,7 +14,7 @@ A responsive student-record management application built with HTML, CSS and vani
 - Duplicate email validation
 - Responsive layout for mobile and desktop screens
 
-## Run locally
+## Run locally\n\nOpen `index.html` in a modern browser. Records are saved in that browser's localStorage.\n\n## Code checks\n\nInstall Node.js 20 or later and run `npm run check` to verify JavaScript syntax. GitHub Actions runs this check on pushes and pull requests.\n\n
 
 1. Clone or download this repository.
 2. Open `index.html` in a modern web browser.
