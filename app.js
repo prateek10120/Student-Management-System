@@ -174,21 +174,38 @@ document.querySelector("#export-csv").addEventListener("click", () => {
 // Import CSV files created by the export action or matching its four-column format.
 function parseCsv(text) {
   const rows = [];
-  let row = [], field = "", quoted = false;
+  let row = [], field = "", quoted = false, closedQuote = false;
   for (let i = 0; i < text.length; i += 1) {
     const char = text[i];
-    if (quoted && char === '"' && text[i + 1] === '"') {
-      field += '"'; i += 1;
-    } else if (char === '"') {
-      quoted = !quoted;
-    } else if (char === "," && !quoted) {
-      row.push(field); field = "";
-    } else if ((char === "\n" || char === "\r") && !quoted) {
-      if (char === "\\r" && text[i + 1] === "\n") i += 1;
-      row.push(field); field = "";
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        field += '"';
+        i += 1;
+      } else if (char === '"') {
+        quoted = false;
+        closedQuote = true;
+      } else {
+        field += char;
+      }
+      continue;
+    }
+    if (closedQuote && char !== "," && char !== "\r" && char !== "\n" && char !== " " && char !== "\t") {
+      throw new Error("The CSV contains unexpected text after a quoted field.");
+    }
+    if (char === '"' && field.length === 0) {
+      quoted = true;
+    } else if (char === "," ) {
+      row.push(field);
+      field = "";
+      closedQuote = false;
+    } else if (char === "\r" || char === "\n") {
+      row.push(field);
+      field = "";
       if (row.some(value => value.trim())) rows.push(row);
       row = [];
-    } else {
+      closedQuote = false;
+      if (char === "\r" && text[i + 1] === "\n") i += 1;
+    } else if (!closedQuote) {
       field += char;
     }
   }
