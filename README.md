@@ -10,7 +10,7 @@ A responsive student-record management application built with HTML, CSS and vani
 - Search by name, email, course or year
 - Filter the directory by course
 - Dashboard statistics for total students, courses and academic years
-- Browser-based persistence using localStorage
+- Browser-based persistence using localStorage\n- Export the directory to CSV and import compatible CSV files\n- CSV import validates required columns, email format and duplicate addresses
 - Duplicate email validation
 - Responsive layout for mobile and desktop screens
 
