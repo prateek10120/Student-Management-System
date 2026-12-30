@@ -134,3 +134,26 @@ document.querySelector("#cancel-button").addEventListener("click", resetForm);
 searchInput.addEventListener("input", renderStudents);
 courseFilter.addEventListener("change", renderStudents);
 renderStudents();
+
+// Export the complete directory as a spreadsheet-friendly CSV file.
+function csvCell(value) {
+  return '"' + String(value ?? '').replace(/"/g, '""') + '"';
+}
+
+document.querySelector("#export-csv").addEventListener("click", () => {
+  const columns = ["Name", "Email", "Course", "Academic Year"];
+  const rows = students.map(student => [
+    student.name, student.email, student.course, student.year
+  ]);
+  const csv = [columns, ...rows].map(row => row.map(csvCell).join(",")).join("\\r\\n");
+  const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "student-records.csv";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  message.textContent = `Exported ${students.length} student record(s).`;
+});
