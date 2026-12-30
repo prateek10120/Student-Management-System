@@ -244,7 +244,10 @@ importInput.addEventListener("change", async () => {
       });
       added += 1;
     });
-    saveStudents();
+    if (!saveStudents()) {
+      students.splice(students.length - added, added);
+      return;
+    }
     renderStudents();
     message.textContent = `Imported ${added} record(s); skipped ${skipped} invalid or duplicate row(s).`;
   } catch (error) {
