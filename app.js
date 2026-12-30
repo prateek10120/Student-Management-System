@@ -3,6 +3,7 @@ const form = document.querySelector("#student-form");
 const list = document.querySelector("#student-list");
 const searchInput = document.querySelector("#search");
 const courseFilter = document.querySelector("#course-filter");
+const sortOrder = document.querySelector("#sort-order");
 const message = document.querySelector("#form-message");
 let students = loadStudents();
 
@@ -59,6 +60,11 @@ function renderStudents() {
     const matchesText = [student.name, student.email, student.course, student.year]
       .some(value => value.toLowerCase().includes(query));
     return matchesText && (!selectedCourse || student.course === selectedCourse);
+  });
+  const [sortField, sortDirection] = sortOrder.value.split("-");
+  visible.sort((left, right) => {
+    const comparison = left[sortField].localeCompare(right[sortField], undefined, { numeric: true, sensitivity: "base" });
+    return sortDirection === "desc" ? -comparison : comparison;
   });
 
   list.innerHTML = visible.length ? visible.map(student => `
@@ -145,6 +151,7 @@ list.addEventListener("click", event => {
 document.querySelector("#cancel-button").addEventListener("click", resetForm);
 searchInput.addEventListener("input", renderStudents);
 courseFilter.addEventListener("change", renderStudents);
+sortOrder.addEventListener("change", renderStudents);
 renderStudents();
 
 // Export the complete directory as a spreadsheet-friendly CSV file.
