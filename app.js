@@ -106,9 +106,9 @@ form.addEventListener("submit", event => {
   const id = document.querySelector("#student-id").value;
   const record = {
     id: id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now())),
-    name: document.querySelector("#name").value.trim(),
+    name: document.querySelector("#name").value.trim().replace(/\\s+/g, " "),
     email: document.querySelector("#email").value.trim().toLowerCase(),
-    course: document.querySelector("#course").value.trim(),
+    course: document.querySelector("#course").value.trim().replace(/\\s+/g, " "),
     year: document.querySelector("#year").value
   };
 
