@@ -10,7 +10,13 @@ function loadStudents() {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
     const parsed = value ? JSON.parse(value) : [];
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed) ? parsed.filter(student =>
+      student && typeof student.id === "string" &&
+      typeof student.name === "string" &&
+      typeof student.email === "string" &&
+      typeof student.course === "string" &&
+      typeof student.year === "string"
+    ) : [];
   } catch {
     return [];
   }
