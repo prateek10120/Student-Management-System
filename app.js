@@ -157,3 +157,70 @@ document.querySelector("#export-csv").addEventListener("click", () => {
   URL.revokeObjectURL(url);
   message.textContent = `Exported ${students.length} student record(s).`;
 });
+
+
+// Import CSV files created by the export action or matching its four-column format.
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (quoted && char === '"' && text[i + 1] === '"') {
+      field += '"'; i += 1;
+    } else if (char === '"') {
+      quoted = !quoted;
+    } else if (char === "," && !quoted) {
+      row.push(field); field = "";
+    } else if ((char === "\\n" || char === "\\r") && !quoted) {
+      if (char === "\\r" && text[i + 1] === "\\n") i += 1;
+      row.push(field); field = "";
+      if (row.some(value => value.trim())) rows.push(row);
+      row = [];
+    } else {
+      field += char;
+    }
+  }
+  if (quoted) throw new Error("The CSV contains an unfinished quoted field.");
+  row.push(field);
+  if (row.some(value => value.trim())) rows.push(row);
+  return rows;
+}
+
+const importButton = document.querySelector("#import-csv-button");
+const importInput = document.querySelector("#import-csv");
+importButton.addEventListener("click", () => importInput.click());
+importInput.addEventListener("change", async () => {
+  const file = importInput.files[0];
+  if (!file) return;
+  try {
+    const rows = parseCsv((await file.text()).replace(/^\\uFEFF/, ""));
+    if (rows.length < 2) throw new Error("The CSV has no student rows.");
+    const headers = rows[0].map(value => value.trim().toLowerCase());
+    const indexes = ["name", "email", "course", "academic year"].map(header => headers.indexOf(header));
+    if (indexes.some(index => index < 0)) {
+      throw new Error("Required columns: Name, Email, Course, Academic Year.");
+    }
+    let added = 0, skipped = 0;
+    rows.slice(1).forEach(row => {
+      const values = indexes.map(index => (row[index] || "").trim());
+      if (values.some(value => !value)) { skipped += 1; return; }
+      const [name, email, course, year] = values;
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) ||
+          students.some(student => student.email.toLowerCase() === email.toLowerCase())) {
+        skipped += 1; return;
+      }
+      students.push({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + added),
+        name, email, course, year
+      });
+      added += 1;
+    });
+    saveStudents();
+    renderStudents();
+    message.textContent = `Imported ${added} record(s); skipped ${skipped} invalid or duplicate row(s).`;
+  } catch (error) {
+    message.textContent = error.message || "Unable to import this CSV file.";
+  } finally {
+    importInput.value = "";
+  }
+});
