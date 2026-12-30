@@ -1,0 +1,9 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A browser-based student directory and CRUD dashboard",
+  "scripts": {
+    "check": "node --check app.js"
+  }
+}
