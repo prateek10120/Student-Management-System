@@ -292,3 +292,6 @@ importInput.addEventListener("change", async () => {
     importInput.value = "";
   }
 });
+
+
+document.querySelector("#print-directory").addEventListener("click", () => window.print());
